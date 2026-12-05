@@ -2,26 +2,18 @@ class Solution:
     def isValid(self, s: str) -> bool:
         stack = []
 
-        pairs = {
-            ')': '(',
-            '}': '{',
-            ']': '['
+        p = {
+            ')' : '(',
+            '}' : '{',
+            ']' : '['
         }
 
-        for b in s:
+        for c in s:
+            if c == '(' or c == '[' or c == '{':
+                stack.append(c)
 
-            # Opening bracket
-            if b in '({[':
-                stack.append(b)
-
-            # Closing bracket
             else:
-                if not stack:
-                    return False
-
-                opening = stack.pop()
-
-                if opening != pairs[b]:
+                if not stack or stack.pop() != p[c]:
                     return False
 
         return len(stack) == 0
